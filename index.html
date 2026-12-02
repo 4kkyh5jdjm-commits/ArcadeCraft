@@ -38,7 +38,7 @@
         /* --- TOPBAR --- */
         .topbar {
             width: 100%;
-            max-width: 1080px;
+            max-width: 1100px;
             padding: 18px 22px;
             display: flex;
             justify-content: space-between;
@@ -114,7 +114,7 @@
         /* --- HUB ACCUEIL --- */
         #hub-view {
             width: 100%;
-            max-width: 1080px;
+            max-width: 1100px;
             padding: 10px 22px 40px;
         }
 
@@ -139,7 +139,7 @@
 
         .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 18px;
         }
 
@@ -199,7 +199,7 @@
         .game-stage {
             display: none;
             width: 100%;
-            max-width: 960px;
+            max-width: 980px;
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -237,16 +237,82 @@
             color: var(--text);
         }
 
+        /* --- GEOMETRY DASH CONTROLS (LEVELS + SKINS) --- */
+        .dash-toolbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            background: var(--panel-2);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 14px;
+        }
+
+        .dash-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dash-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--muted);
+            margin-right: 4px;
+        }
+
+        .lvl-btn {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .lvl-btn.active {
+            background: var(--neon);
+            color: #050811;
+            border-color: var(--neon);
+        }
+
+        .skin-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+
+        .skin-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .skin-swatch.active {
+            border-color: #ffffff;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+            transform: scale(1.12);
+        }
+
         /* --- BLOCK BLAST --- */
         #bb-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            max-width: 420px;
-            margin-bottom: 14px;
+            max-width: 430px;
+            margin-bottom: 12px;
             gap: 12px;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 800;
         }
 
@@ -261,6 +327,14 @@
             color: var(--gold);
         }
 
+        .bb-status {
+            font-size: 0.9rem;
+            color: var(--neon);
+            margin-bottom: 10px;
+            min-height: 20px;
+            font-weight: 700;
+        }
+
         #bb-grid {
             display: grid;
             grid-template-columns: repeat(8, 1fr);
@@ -269,7 +343,7 @@
             padding: 8px;
             border-radius: 14px;
             width: 100%;
-            max-width: 420px;
+            max-width: 430px;
             aspect-ratio: 1;
             border: 2px solid var(--border);
         }
@@ -282,7 +356,7 @@
         }
 
         .bb-cell:hover {
-            filter: brightness(1.18);
+            filter: brightness(1.2);
         }
 
         .bb-cell.filled {
@@ -294,8 +368,8 @@
             justify-content: space-around;
             align-items: center;
             width: 100%;
-            max-width: 420px;
-            min-height: 112px;
+            max-width: 430px;
+            min-height: 115px;
             margin-top: 16px;
             background: #090d16;
             border: 1px solid var(--border);
@@ -306,15 +380,15 @@
         .bb-piece {
             display: grid;
             gap: 2px;
-            cursor: pointer;
+            cursor: context-menu;
             padding: 6px;
             border-radius: 8px;
             transition: transform 0.15s ease;
         }
 
         .bb-piece.selected {
-            transform: scale(1.12);
-            background: rgba(0, 240, 255, 0.12);
+            transform: scale(1.14);
+            background: rgba(0, 240, 255, 0.14);
             outline: 2px solid var(--neon);
         }
 
@@ -351,11 +425,11 @@
         </div>
     </header>
 
-    <!-- ACCUEIL : CHOIX DU JEU DÈS LE DÉBUT -->
+    <!-- ACCUEIL -->
     <main id="hub-view">
         <section class="hero">
             <h1>Choisis ton jeu</h1>
-            <p>Clique sur un mode ci-dessous pour lancer la partie directement.</p>
+            <p>Clique sur un jeu pour démarrer. Niveaux Geometry Dash, skins, clic droit Block Blast et plus encore.</p>
         </section>
 
         <section class="games-grid">
@@ -363,7 +437,7 @@
                 <div>
                     <div class="game-icon">✈️</div>
                     <h2>Avion Cibles</h2>
-                    <p>Pilote l'avion sans sortir de l'écran et traverse les anneaux cibles pour marquer des points.</p>
+                    <p>Pilote l'avion sans dépasser l'écran et passe dans les cibles pour marquer des points.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
@@ -372,7 +446,7 @@
                 <div>
                     <div class="game-icon">⚡</div>
                     <h2>Geometry Dash</h2>
-                    <p>Roule tranquillement sur le sol, saute au-dessus des pics rouges et survit le plus longtemps possible.</p>
+                    <p>4 niveaux + mode infini, changement de skin, sol sûr et pics rouges mortels.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
@@ -381,7 +455,7 @@
                 <div>
                     <div class="game-icon">🏎️</div>
                     <h2>Route & Points</h2>
-                    <p>Esquive les autres voitures sur la route et ramasse un maximum de points.</p>
+                    <p>Esquive les autres voitures sur la route et ramasse des points.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
@@ -389,15 +463,15 @@
             <div class="game-card" onclick="openGame('block')">
                 <div>
                     <div class="game-icon">🧱</div>
-                    <h2>Block Blast Infini</h2>
-                    <p>Pose les blocs sur la grille 8x8, efface des lignes ou colonnes et fais grimper ton score.</p>
+                    <h2>Block Blast</h2>
+                    <p>Clic droit sur une pièce pour la prendre, puis clique sur la grille sans dépasser.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
         </section>
     </main>
 
-    <!-- JEU 1 : AVION AVEC CIBLES ET PLAFOND -->
+    <!-- JEU 1 : AVION CIBLES -->
     <section id="stage-flight" class="game-stage">
         <canvas id="flightCanvas" width="900" height="440"></canvas>
         <div class="controls-bar">
@@ -407,9 +481,29 @@
 
     <!-- JEU 2 : GEOMETRY DASH -->
     <section id="stage-dash" class="game-stage">
+        <div class="dash-toolbar">
+            <div class="dash-group" id="dash-levels">
+                <span class="dash-label">NIVEAU :</span>
+                <button class="lvl-btn active" data-lvl="0" onclick="selectDashLevel(0)">Niv. 1</button>
+                <button class="lvl-btn" data-lvl="1" onclick="selectDashLevel(1)">Niv. 2</button>
+                <button class="lvl-btn" data-lvl="2" onclick="selectDashLevel(2)">Niv. 3</button>
+                <button class="lvl-btn" data-lvl="3" onclick="selectDashLevel(3)">Niv. 4</button>
+                <button class="lvl-btn" data-lvl="4" onclick="selectDashLevel(4)">Infini</button>
+            </div>
+
+            <div class="dash-group" id="dash-skins">
+                <span class="dash-label">SKIN :</span>
+                <div class="skin-swatch active" style="background:#00f0ff" data-color="#00f0ff" data-inner="#ffffff" onclick="selectDashSkin(this)"></div>
+                <div class="skin-swatch" style="background:#ff2a55" data-color="#ff2a55" data-inner="#ffd166" onclick="selectDashSkin(this)"></div>
+                <div class="skin-swatch" style="background:#ffd166" data-color="#ffd166" data-inner="#111622" onclick="selectDashSkin(this)"></div>
+                <div class="skin-swatch" style="background:#2ed573" data-color="#2ed573" data-inner="#07090f" onclick="selectDashSkin(this)"></div>
+                <div class="skin-swatch" style="background:#a855f7" data-color="#a855f7" data-inner="#f5f7ff" onclick="selectDashSkin(this)"></div>
+            </div>
+        </div>
+
         <canvas id="dashCanvas" width="900" height="390"></canvas>
         <div class="controls-bar">
-            <strong>Commandes :</strong> [Espace], [Flèche Haut] ou [Clic] pour sauter au-dessus des pics rouges.
+            <strong>Commandes :</strong> [Espace], [Flèche Haut] ou [Clic] pour sauter. Le sol est sûr, seuls les pics rouges font perdre.
         </div>
     </section>
 
@@ -421,17 +515,18 @@
         </div>
     </section>
 
-    <!-- JEU 4 : BLOCK BLAST INFINI -->
-    <section id="stage-block" class="game-stage">
+    <!-- JEU 4 : BLOCK BLAST (CLIC DROIT POUR PRENDRE) -->
+    <section id="stage-block" class="game-stage" oncontextmenu="return false;">
         <div id="bb-top">
             <div class="score-pill">Score : <span id="bb-score">0</span></div>
             <div class="score-pill">Record : <span id="bb-best">0</span></div>
         </div>
+        <div class="bb-status" id="bb-status">Fais CLIC DROIT sur une pièce en bas pour la prendre.</div>
         <div id="bb-grid"></div>
         <div id="bb-pieces"></div>
         <button class="action-btn" onclick="initBlockBlast()">Nouvelle Partie</button>
         <div class="controls-bar">
-            <strong>Comment jouer :</strong> Clique sur une pièce en bas, puis clique sur la grille 8x8 pour la poser.
+            <strong>Comment jouer :</strong> <strong>Clic droit</strong> sur une pièce pour la prendre, puis <strong>clic gauche</strong> sur la grille où tu veux la poser (sans dépasser).
         </div>
     </section>
 
@@ -469,16 +564,16 @@
         window.addEventListener('keyup', e => keys[e.code] = false);
 
         // ==========================================
-        // 1. AVION CIBLES (LIMITE ÉCRAN + CIBLES)
+        // 1. AVION CIBLES
         // ==========================================
         const fCanvas = document.getElementById('flightCanvas');
         const fCtx = fCanvas.getContext('2d');
         let flightState = {};
 
-        function spawnTarget() {
+        function spawnTarget(offsetX = 60) {
             return {
-                x: fCanvas.width + 60,
-                y: 80 + Math.random() * (fCanvas.height - 170),
+                x: fCanvas.width + offsetX,
+                y: 75 + Math.random() * (fCanvas.height - 165),
                 r: 26,
                 passed: false
             };
@@ -491,14 +586,13 @@
                 vy: 0,
                 speed: 4.5,
                 score: 0,
-                targets: [spawnTarget(), { x: fCanvas.width + 360, y: 180, r: 26, passed: false }],
-                gameOver: false
+                targets: [spawnTarget(60), spawnTarget(360)]
             };
         }
         resetFlight();
 
         function updateFlight() {
-            if (activeGame !== 'flight' || flightState.gameOver) return;
+            if (activeGame !== 'flight') return;
 
             if (keys['ArrowUp']) flightState.vy -= 0.45;
             else if (keys['ArrowDown']) flightState.vy += 0.45;
@@ -512,7 +606,6 @@
 
             flightState.y += flightState.vy;
 
-            // Empêche l'avion de dépasser l'écran en haut ou en bas
             const topLimit = 28;
             const bottomLimit = fCanvas.height - 52;
             if (flightState.y < topLimit) {
@@ -526,14 +619,13 @@
 
             flightState.targets.forEach((t, idx) => {
                 t.x -= flightState.speed;
-
                 const dist = Math.hypot(flightState.x - t.x, flightState.y - t.y);
                 if (!t.passed && dist < t.r + 18) {
                     t.passed = true;
                     flightState.score += 100;
-                    flightState.targets[idx] = spawnTarget();
+                    flightState.targets[idx] = spawnTarget(50);
                 } else if (t.x < -50) {
-                    flightState.targets[idx] = spawnTarget();
+                    flightState.targets[idx] = spawnTarget(50);
                 }
             });
         }
@@ -546,11 +638,9 @@
             fCtx.fillStyle = sky;
             fCtx.fillRect(0, 0, fCanvas.width, fCanvas.height);
 
-            // Sol
             fCtx.fillStyle = '#193822';
             fCtx.fillRect(0, fCanvas.height - 28, fCanvas.width, 28);
 
-            // Cibles (anneaux dorés/cyan)
             flightState.targets.forEach(t => {
                 fCtx.strokeStyle = '#ffd166';
                 fCtx.lineWidth = 4;
@@ -564,7 +654,6 @@
                 fCtx.fill();
             });
 
-            // Avion
             fCtx.save();
             fCtx.translate(flightState.x, flightState.y);
             fCtx.rotate(flightState.vy * 0.08);
@@ -592,15 +681,65 @@
         }
 
         // ==========================================
-        // 2. GEOMETRY DASH (SOL SAFE, PICS ROUGES MORTELS)
+        // 2. GEOMETRY DASH (NIVEAUX + SKINS)
         // ==========================================
         const dCanvas = document.getElementById('dashCanvas');
         const dCtx = dCanvas.getContext('2d');
         const GROUND_Y = 325;
 
+        const DASH_LEVELS = [
+            { name: 'Niveau 1', speed: 5.8, length: 2400, pattern: [380, 740, 1120, 1520, 1920] },
+            { name: 'Niveau 2', speed: 6.6, length: 2800, pattern: [340, 380, 780, 1150, 1190, 1600, 2020, 2380] },
+            { name: 'Niveau 3', speed: 7.3, length: 3200, pattern: [320, 680, 720, 1080, 1460, 1500, 1900, 2280, 2680] },
+            { name: 'Niveau 4', speed: 8.0, length: 3600, pattern: [300, 620, 660, 1000, 1340, 1380, 1740, 2100, 2140, 2520, 2920] },
+            { name: 'Infini', speed: 6.8, length: Infinity, pattern: [] }
+        ];
+
+        let currentDashLevel = 0;
+        let dashSkin = { main: '#00f0ff', inner: '#ffffff' };
         let dash = {};
 
+        function selectDashLevel(idx) {
+            currentDashLevel = idx;
+            document.querySelectorAll('#dash-levels .lvl-btn').forEach((b, i) => {
+                b.classList.toggle('active', i === idx);
+            });
+            resetDash();
+        }
+
+        function selectDashSkin(el) {
+            document.querySelectorAll('#dash-skins .skin-swatch').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+            dashSkin.main = el.dataset.color;
+            dashSkin.inner = el.dataset.inner;
+        }
+
+        function buildSpikesForLevel(lvlIdx) {
+            const lvl = DASH_LEVELS[lvlIdx];
+            if (lvl.pattern.length > 0) {
+                return lvl.pattern.map(xPos => ({
+                    x: xPos + 450,
+                    y: GROUND_Y,
+                    w: 30,
+                    h: 34,
+                    passed: false
+                }));
+            }
+            const list = [];
+            for (let i = 0; i < 8; i++) {
+                list.push({
+                    x: dCanvas.width + i * 310 + Math.random() * 90,
+                    y: GROUND_Y,
+                    w: 30,
+                    h: 34,
+                    passed: false
+                });
+            }
+            return list;
+        }
+
         function resetDash() {
+            const lvl = DASH_LEVELS[currentDashLevel];
             dash = {
                 x: 130,
                 y: GROUND_Y - 34,
@@ -608,10 +747,12 @@
                 vy: 0,
                 angle: 0,
                 grounded: true,
-                spikes: [],
+                spikes: buildSpikesForLevel(currentDashLevel),
+                distance: 0,
                 score: 0,
-                speed: 6.2,
-                deadTimer: 0
+                speed: lvl.speed,
+                deadTimer: 0,
+                won: false
             };
         }
         resetDash();
@@ -619,7 +760,12 @@
         dCanvas.addEventListener('mousedown', dashJump);
 
         function dashJump() {
-            if (activeGame === 'dash' && dash.grounded && dash.deadTimer <= 0) {
+            if (activeGame !== 'dash') return;
+            if (dash.won) {
+                resetDash();
+                return;
+            }
+            if (dash.grounded && dash.deadTimer <= 0) {
                 dash.vy = -12.8;
                 dash.grounded = false;
             }
@@ -633,6 +779,8 @@
                 if (dash.deadTimer === 0) resetDash();
                 return;
             }
+
+            if (dash.won) return;
 
             if ((keys['Space'] || keys['ArrowUp']) && dash.grounded) {
                 dashJump();
@@ -650,22 +798,19 @@
                 dash.angle += 0.15;
             }
 
-            const lastSpike = dash.spikes[dash.spikes.length - 1];
-            if (!lastSpike || lastSpike.x < dCanvas.width - 260 - Math.random() * 160) {
-                dash.spikes.push({
-                    x: dCanvas.width + 20,
-                    y: GROUND_Y,
-                    w: 30,
-                    h: 34,
-                    passed: false
-                });
+            const lvl = DASH_LEVELS[currentDashLevel];
+            dash.distance += dash.speed;
+
+            if (lvl.length !== Infinity && dash.distance >= lvl.length) {
+                dash.won = true;
+                dash.score += 250;
+                return;
             }
 
             for (let i = dash.spikes.length - 1; i >= 0; i--) {
                 const s = dash.spikes[i];
                 s.x -= dash.speed;
 
-                // Collision uniquement avec les pics rouges
                 const px1 = dash.x + 6;
                 const px2 = dash.x + dash.size - 6;
                 const py1 = dash.y + 6;
@@ -683,25 +828,37 @@
 
                 if (!s.passed && s.x + s.w < dash.x) {
                     s.passed = true;
-                    dash.score += 10;
-                    dash.speed = Math.min(10.5, dash.speed + 0.05);
+                    dash.score += 15;
                 }
 
-                if (s.x + s.w < -20) {
-                    dash.spikes.splice(i, 1);
+                if (lvl.length === Infinity && s.x + s.w < -30) {
+                    const maxX = Math.max(...dash.spikes.map(sp => sp.x), dCanvas.width);
+                    s.x = maxX + 270 + Math.random() * 110;
+                    s.passed = false;
                 }
             }
         }
 
         function drawDash() {
             if (activeGame !== 'dash') return;
+            const lvl = DASH_LEVELS[currentDashLevel];
+
             dCtx.fillStyle = '#080b14';
             dCtx.fillRect(0, 0, dCanvas.width, dCanvas.height);
 
-            // Sol sûr (aucune mort au contact du sol)
+            // Barre de progression si niveau fini
+            if (lvl.length !== Infinity) {
+                const pct = Math.min(1, dash.distance / lvl.length);
+                dCtx.fillStyle = '#182238';
+                dCtx.fillRect(220, 18, 460, 12);
+                dCtx.fillStyle = dashSkin.main;
+                dCtx.fillRect(220, 18, 460 * pct, 12);
+            }
+
+            // Sol sûr
             dCtx.fillStyle = '#131c31';
             dCtx.fillRect(0, GROUND_Y, dCanvas.width, dCanvas.height - GROUND_Y);
-            dCtx.strokeStyle = '#00f0ff';
+            dCtx.strokeStyle = dashSkin.main;
             dCtx.lineWidth = 3;
             dCtx.beginPath();
             dCtx.moveTo(0, GROUND_Y);
@@ -710,30 +867,47 @@
 
             // Pics rouges
             dash.spikes.forEach(s => {
-                dCtx.fillStyle = '#ff2a55';
-                dCtx.beginPath();
-                dCtx.moveTo(s.x, s.y);
-                dCtx.lineTo(s.x + s.w / 2, s.y - s.h);
-                dCtx.lineTo(s.x + s.w, s.y);
-                dCtx.closePath();
-                dCtx.fill();
+                if (s.x > -40 && s.x < dCanvas.width + 40) {
+                    dCtx.fillStyle = '#ff2a55';
+                    dCtx.beginPath();
+                    dCtx.moveTo(s.x, s.y);
+                    dCtx.lineTo(s.x + s.w / 2, s.y - s.h);
+                    dCtx.lineTo(s.x + s.w, s.y);
+                    dCtx.closePath();
+                    dCtx.fill();
+                }
             });
 
-            // Joueur
+            // Joueur avec skin
             dCtx.save();
             dCtx.translate(dash.x + dash.size / 2, dash.y + dash.size / 2);
             dCtx.rotate(dash.angle);
-            dCtx.fillStyle = dash.deadTimer > 0 ? '#ff2a55' : '#00f0ff';
+            dCtx.fillStyle = dash.deadTimer > 0 ? '#ff2a55' : dashSkin.main;
             dCtx.fillRect(-dash.size / 2, -dash.size / 2, dash.size, dash.size);
+            dCtx.fillStyle = dashSkin.inner;
+            dCtx.fillRect(-7, -7, 14, 14);
             dCtx.restore();
 
             dCtx.fillStyle = '#fff';
-            dCtx.font = 'bold 18px sans-serif';
-            dCtx.fillText(`Score : ${dash.score}`, 20, 32);
+            dCtx.font = 'bold 17px sans-serif';
+            dCtx.fillText(`${lvl.name} | Score : ${dash.score}`, 20, 30);
+
+            if (dash.won) {
+                dCtx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+                dCtx.fillRect(0, 0, dCanvas.width, dCanvas.height);
+                dCtx.fillStyle = '#2ed573';
+                dCtx.font = 'bold 30px sans-serif';
+                dCtx.textAlign = 'center';
+                dCtx.fillText(`${lvl.name} RÉUSSI !`, dCanvas.width / 2, dCanvas.height / 2 - 8);
+                dCtx.fillStyle = '#fff';
+                dCtx.font = 'bold 16px sans-serif';
+                dCtx.fillText('Clique ou appuie sur Espace pour rejouer', dCanvas.width / 2, dCanvas.height / 2 + 24);
+                dCtx.textAlign = 'left';
+            }
         }
 
         // ==========================================
-        // 3. JEU DE VOITURE (ESQUIVE + POINTS)
+        // 3. JEU DE VOITURE
         // ==========================================
         const cCanvas = document.getElementById('carCanvas');
         const cCtx = cCanvas.getContext('2d');
@@ -790,33 +964,23 @@
             for (let i = carState.traffic.length - 1; i >= 0; i--) {
                 const t = carState.traffic[i];
                 t.y += t.speed;
-
-                const hitX = Math.abs(carState.x - t.x) < 36;
-                const hitY = Math.abs(carState.y - t.y) < 62;
-                if (hitX && hitY) {
+                if (Math.abs(carState.x - t.x) < 36 && Math.abs(carState.y - t.y) < 62) {
                     carState.gameOver = true;
                     return;
                 }
-
-                if (t.y > cCanvas.height + 40) {
-                    carState.traffic.splice(i, 1);
-                }
+                if (t.y > cCanvas.height + 40) carState.traffic.splice(i, 1);
             }
 
             for (let i = carState.coins.length - 1; i >= 0; i--) {
                 const coin = carState.coins[i];
                 coin.y += 5;
-
                 const dist = Math.hypot((carState.x + 22) - coin.x, (carState.y + 36) - coin.y);
                 if (dist < coin.r + 24) {
                     carState.score += 25;
                     carState.coins.splice(i, 1);
                     continue;
                 }
-
-                if (coin.y > cCanvas.height + 30) {
-                    carState.coins.splice(i, 1);
-                }
+                if (coin.y > cCanvas.height + 30) carState.coins.splice(i, 1);
             }
         }
 
@@ -825,11 +989,9 @@
             cCtx.fillStyle = '#1b2230';
             cCtx.fillRect(0, 0, cCanvas.width, cCanvas.height);
 
-            // Route
             cCtx.fillStyle = '#262f40';
             cCtx.fillRect(75, 0, 370, cCanvas.height);
 
-            // Lignes pointillées
             cCtx.strokeStyle = '#ffd166';
             cCtx.setLineDash([24, 26]);
             cCtx.lineDashOffset = -carState.roadOffset;
@@ -842,7 +1004,6 @@
             });
             cCtx.setLineDash([]);
 
-            // Points à récupérer
             carState.coins.forEach(coin => {
                 cCtx.fillStyle = '#ffd166';
                 cCtx.beginPath();
@@ -850,13 +1011,11 @@
                 cCtx.fill();
             });
 
-            // Voitures adverses
             carState.traffic.forEach(t => {
                 cCtx.fillStyle = '#ff2a55';
                 cCtx.fillRect(t.x, t.y, t.w, t.h);
             });
 
-            // Voiture joueur
             cCtx.fillStyle = '#00f0ff';
             cCtx.fillRect(carState.x, carState.y, carState.w, carState.h);
 
@@ -879,14 +1038,14 @@
         }
 
         // ==========================================
-        // 4. BLOCK BLAST INFINI
+        // 4. BLOCK BLAST (CLIC DROIT POUR PRENDRE)
         // ==========================================
         const BB_SIZE = 8;
         let bbBoard = [];
         let bbScore = 0;
         let bbBest = Number(localStorage.getItem('ytbn14_bb_best') || 0);
         let bbPieces = [];
-        let bbSelected = 0;
+        let bbHeldIdx = null;
 
         const BB_SHAPES = [
             { m: [[1]], c: '#00f0ff' },
@@ -899,12 +1058,18 @@
             { m: [[1, 0], [1, 0], [1, 1]], c: '#ff2a55' }
         ];
 
+        function setBBStatus(msg) {
+            document.getElementById('bb-status').textContent = msg;
+        }
+
         function initBlockBlast() {
             bbBoard = Array.from({ length: BB_SIZE }, () => Array(BB_SIZE).fill(null));
             bbScore = 0;
+            bbHeldIdx = null;
             updateBBScore(0);
             spawnBBPieces();
             renderBBGrid();
+            setBBStatus('Fais CLIC DROIT sur une pièce en bas pour la prendre.');
         }
 
         function updateBBScore(add) {
@@ -922,7 +1087,7 @@
                 const pick = BB_SHAPES[Math.floor(Math.random() * BB_SHAPES.length)];
                 return { m: pick.m.map(r => [...r]), c: pick.c };
             });
-            bbSelected = 0;
+            bbHeldIdx = null;
             renderBBPieces();
         }
 
@@ -949,12 +1114,21 @@
             bbPieces.forEach((p, idx) => {
                 if (!p) return;
                 const wrap = document.createElement('div');
-                wrap.className = 'bb-piece' + (bbSelected === idx ? ' selected' : '');
+                wrap.className = 'bb-piece' + (bbHeldIdx === idx ? ' selected' : '');
                 wrap.style.gridTemplateColumns = `repeat(${p.m[0].length}, 18px)`;
-                wrap.onclick = () => {
-                    bbSelected = idx;
+
+                // Clic droit pour prendre la pièce
+                wrap.addEventListener('contextmenu', e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    bbHeldIdx = (bbHeldIdx === idx) ? null : idx;
                     renderBBPieces();
-                };
+                    if (bbHeldIdx !== null) {
+                        setBBStatus('Pièce prise ! Clique sur la grille pour la poser.');
+                    } else {
+                        setBBStatus('Pièce relâchée. Fais CLIC DROIT sur une pièce.');
+                    }
+                });
 
                 p.m.forEach(row => {
                     row.forEach(val => {
@@ -969,12 +1143,14 @@
         }
 
         function canPlaceBB(m, sr, sc) {
+            // Vérifie que toute la pièce reste strictement dans la grille 8x8 sans dépasser
+            if (sr < 0 || sc < 0) return false;
+            if (sr + m.length > BB_SIZE || sc + m[0].length > BB_SIZE) return false;
+
             for (let r = 0; r < m.length; r++) {
                 for (let c = 0; c < m[0].length; c++) {
-                    if (m[r][c]) {
-                        const nr = sr + r;
-                        const nc = sc + c;
-                        if (nr >= BB_SIZE || nc >= BB_SIZE || bbBoard[nr][nc] !== null) return false;
+                    if (m[r][c] && bbBoard[sr + r][sc + c] !== null) {
+                        return false;
                     }
                 }
             }
@@ -982,8 +1158,15 @@
         }
 
         function placeBBPiece(sr, sc) {
-            const piece = bbPieces[bbSelected];
-            if (!piece || !canPlaceBB(piece.m, sr, sc)) return;
+            if (bbHeldIdx === null || !bbPieces[bbHeldIdx]) {
+                setBBStatus('Fais d\'abord CLIC DROIT sur une pièce en bas !');
+                return;
+            }
+            const piece = bbPieces[bbHeldIdx];
+            if (!canPlaceBB(piece.m, sr, sc)) {
+                setBBStatus('Impossible ici : ça dépasse de la grille ou une case est déjà prise.');
+                return;
+            }
 
             let placed = 0;
             for (let r = 0; r < piece.m.length; r++) {
@@ -996,15 +1179,17 @@
             }
 
             updateBBScore(placed * 10);
-            bbPieces[bbSelected] = null;
-            bbSelected = bbPieces.findIndex(p => p !== null);
+            bbPieces[bbHeldIdx] = null;
+            bbHeldIdx = null;
 
             clearBBLines();
 
             if (bbPieces.every(p => p === null)) {
                 spawnBBPieces();
+                setBBStatus('Nouvelles pièces ! Fais CLIC DROIT pour en prendre une.');
             } else {
                 renderBBPieces();
+                setBBStatus('Bien joué ! Fais CLIC DROIT sur une autre pièce.');
             }
             renderBBGrid();
         }
