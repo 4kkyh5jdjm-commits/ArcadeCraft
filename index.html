@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YTBN14 ARCADE - Hub Jeux</title>
+    <title>YTBN14 ARCADE v4 - 1000 Niveaux & Block Blast</title>
     <style>
         :root {
-            --bg: #07090f;
-            --panel: #111622;
-            --panel-2: #182032;
-            --border: #26324d;
+            --bg: #06080e;
+            --panel: #101624;
+            --panel-2: #172033;
+            --border: #253352;
             --neon: #00f0ff;
             --neon-2: #ff2a55;
             --gold: #ffd166;
             --green: #2ed573;
             --text: #f5f7ff;
-            --muted: #8fa1c2;
+            --muted: #8ea2c6;
         }
 
         * {
@@ -27,7 +27,7 @@
         }
 
         body {
-            background: radial-gradient(circle at top, #131b2e 0%, var(--bg) 65%);
+            background: radial-gradient(circle at top, #141e36 0%, var(--bg) 68%);
             color: var(--text);
             min-height: 100vh;
             display: flex;
@@ -35,10 +35,9 @@
             align-items: center;
         }
 
-        /* --- TOPBAR --- */
         .topbar {
             width: 100%;
-            max-width: 1160px;
+            max-width: 1180px;
             padding: 18px 22px;
             display: flex;
             justify-content: space-between;
@@ -61,13 +60,11 @@
             padding: 7px 12px;
             border-radius: 10px;
             letter-spacing: 1px;
-            box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
         }
 
         .brand-title {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
-            letter-spacing: 1px;
         }
 
         .top-actions {
@@ -86,13 +83,6 @@
             font-weight: 800;
             padding: 10px 16px;
             border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(255, 30, 56, 0.35);
-            transition: transform 0.15s ease, filter 0.15s ease;
-        }
-
-        .yt-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.08);
         }
 
         .hub-btn {
@@ -103,18 +93,15 @@
             padding: 10px 15px;
             border-radius: 12px;
             cursor: pointer;
-            transition: border-color 0.15s ease, transform 0.15s ease;
         }
 
         .hub-btn:hover {
             border-color: var(--neon);
-            transform: translateY(-1px);
         }
 
-        /* --- HUB ACCUEIL --- */
         #hub-view {
             width: 100%;
-            max-width: 1160px;
+            max-width: 1180px;
             padding: 10px 22px 40px;
         }
 
@@ -122,19 +109,17 @@
             background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(59, 130, 246, 0.08));
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 26px;
-            margin-bottom: 24px;
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+            padding: 24px;
+            margin-bottom: 22px;
         }
 
         .hero h1 {
-            font-size: clamp(1.6rem, 3vw, 2.3rem);
-            margin-bottom: 8px;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 6px;
         }
 
         .hero p {
             color: var(--muted);
-            font-size: 1rem;
         }
 
         .games-grid {
@@ -153,13 +138,12 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 14px;
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            transition: transform 0.16s ease, border-color 0.16s ease;
         }
 
         .game-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--neon);
-            box-shadow: 0 12px 28px rgba(0, 240, 255, 0.14);
         }
 
         .game-icon {
@@ -180,7 +164,7 @@
 
         .game-card p {
             color: var(--muted);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             line-height: 1.4;
         }
 
@@ -195,11 +179,10 @@
             font-weight: 800;
         }
 
-        /* --- VUE JEU --- */
         .game-stage {
             display: none;
             width: 100%;
-            max-width: 1040px;
+            max-width: 1060px;
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -207,7 +190,6 @@
             margin-bottom: 36px;
             flex-direction: column;
             align-items: center;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
         }
 
         .game-stage.active {
@@ -229,7 +211,7 @@
             color: var(--muted);
             padding: 11px 16px;
             border-radius: 12px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             text-align: center;
         }
 
@@ -237,18 +219,17 @@
             color: var(--text);
         }
 
-        /* --- TOOLBAR LEVELS / SKINS --- */
         .game-toolbar {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             background: var(--panel-2);
             border: 1px solid var(--border);
-            padding: 11px 15px;
+            padding: 10px 14px;
             border-radius: 14px;
         }
 
@@ -260,22 +241,30 @@
         }
 
         .toolbar-label {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 800;
             color: var(--muted);
-            margin-right: 3px;
+        }
+
+        .lvl-badge {
+            background: rgba(0, 240, 255, 0.15);
+            color: var(--neon);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.82rem;
         }
 
         .lvl-btn {
             background: var(--panel);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 6px 10px;
+            padding: 6px 9px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             cursor: pointer;
-            transition: all 0.14s ease;
         }
 
         .lvl-btn.active {
@@ -285,7 +274,7 @@
         }
 
         .lvl-input {
-            width: 76px;
+            width: 78px;
             background: var(--panel);
             color: var(--text);
             border: 1px solid var(--border);
@@ -301,17 +290,11 @@
             border-radius: 7px;
             cursor: pointer;
             border: 2px solid transparent;
-            transition: transform 0.14s ease, border-color 0.14s ease;
-        }
-
-        .skin-swatch:hover {
-            transform: scale(1.1);
         }
 
         .skin-swatch.active {
             border-color: #ffffff;
-            box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
-            transform: scale(1.12);
+            transform: scale(1.1);
         }
 
         .face-btn {
@@ -320,7 +303,7 @@
             border: 1px solid var(--border);
             padding: 5px 9px;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -330,16 +313,16 @@
             background: rgba(255, 209, 102, 0.16);
         }
 
-        /* --- BLOCK BLAST --- */
+        /* --- BLOCK BLAST V4 --- */
         #bb-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            max-width: 430px;
-            margin-bottom: 12px;
+            max-width: 440px;
+            margin-bottom: 10px;
             gap: 12px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 800;
         }
 
@@ -355,39 +338,40 @@
         }
 
         .bb-status {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--neon);
             margin-bottom: 10px;
             min-height: 20px;
             font-weight: 700;
+            text-align: center;
         }
 
         #bb-grid {
             display: grid;
             grid-template-columns: repeat(8, 1fr);
             gap: 4px;
-            background: #090d16;
+            background: #080c14;
             padding: 8px;
             border-radius: 14px;
             width: 100%;
-            max-width: 430px;
+            max-width: 440px;
             aspect-ratio: 1;
             border: 2px solid var(--border);
         }
 
         .bb-cell {
-            background: #161f33;
+            background: #151e31;
             border-radius: 5px;
             cursor: pointer;
-            transition: transform 0.08s ease, background 0.1s ease;
-        }
-
-        .bb-cell:hover {
-            filter: brightness(1.2);
         }
 
         .bb-cell.filled {
             box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35), inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+        }
+
+        .bb-cell.preview-ok {
+            outline: 2px solid var(--green);
+            filter: brightness(1.35);
         }
 
         #bb-pieces {
@@ -395,10 +379,10 @@
             justify-content: space-around;
             align-items: center;
             width: 100%;
-            max-width: 430px;
+            max-width: 440px;
             min-height: 115px;
             margin-top: 16px;
-            background: #090d16;
+            background: #080c14;
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 10px;
@@ -410,12 +394,12 @@
             cursor: pointer;
             padding: 6px;
             border-radius: 8px;
-            transition: transform 0.15s ease;
+            transition: transform 0.12s ease;
         }
 
         .bb-piece.selected {
             transform: scale(1.14);
-            background: rgba(0, 240, 255, 0.14);
+            background: rgba(0, 240, 255, 0.16);
             outline: 2px solid var(--neon);
         }
 
@@ -442,7 +426,7 @@
     <header class="topbar">
         <div class="brand" onclick="openHub()">
             <div class="brand-badge">YTBN14</div>
-            <div class="brand-title">ARCADE HUB</div>
+            <div class="brand-title">ARCADE HUB v4</div>
         </div>
         <div class="top-actions">
             <button class="hub-btn" onclick="openHub()">🏠 Menu Jeux</button>
@@ -452,11 +436,10 @@
         </div>
     </header>
 
-    <!-- ACCUEIL -->
     <main id="hub-view">
         <section class="hero">
             <h1>Choisis ton jeu</h1>
-            <p>1000 niveaux sur Avion, Geometry Dash et Voiture (1 à 10 bien progressifs + jusqu'à 1000 + Infini), smileys sur Geometry Dash, et Block Blast infini.</p>
+            <p>1000 niveaux sur Avion, Geometry Dash et Voiture + Block Blast infini corrigé avec aperçu et détection fin de partie.</p>
         </section>
 
         <section class="games-grid">
@@ -464,7 +447,7 @@
                 <div>
                     <div class="game-icon">✈️</div>
                     <h2>Avion Réaliste</h2>
-                    <p>1000 niveaux + Infini, instruments de vol (KTS / FT), horizon, cibles et limites d'écran.</p>
+                    <p>1000 niveaux + Infini, instruments KTS/FT, limites d'écran respectées et cibles.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
@@ -473,7 +456,7 @@
                 <div>
                     <div class="game-icon">😄</div>
                     <h2>Geometry Dash</h2>
-                    <p>10 niveaux très progressifs + jusqu'à 1000 + Infini, skins avec smileys, sol sûr et pics rouges.</p>
+                    <p>1000 niveaux + Infini, smileys sur ton cube, sol sûr et pics rouges mortels.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
@@ -482,7 +465,7 @@
                 <div>
                     <div class="game-icon">🏎️</div>
                     <h2>Route & Feux</h2>
-                    <p>1000 niveaux + Infini, phares, feux stop, vitesse réglable et points à ramasser.</p>
+                    <p>1000 niveaux + Infini, phares, feux stop rouges, vitesse réglable et points.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
@@ -491,64 +474,55 @@
                 <div>
                     <div class="game-icon">🧱</div>
                     <h2>Block Blast Infini</h2>
-                    <p>Sans niveaux : score infini et record. Clic gauche sur une pièce puis clic gauche sur la grille.</p>
+                    <p>Sans niveaux : score infini + record, clic gauche pour prendre et poser avec aperçu.</p>
                 </div>
                 <div class="play-chip">JOUER →</div>
             </div>
         </section>
     </main>
 
-    <!-- JEU 1 : AVION RÉALISTE -->
+    <!-- JEU 1 : AVION -->
     <section id="stage-flight" class="game-stage">
         <div class="game-toolbar">
             <div class="toolbar-group" id="flight-levels">
-                <span class="toolbar-label">NIV :</span>
+                <span class="lvl-badge" id="flight-badge">NIVEAU 1 / 1000</span>
                 <button class="lvl-btn active" onclick="setFlightLevel(1)">1</button>
-                <button class="lvl-btn" onclick="setFlightLevel(2)">2</button>
-                <button class="lvl-btn" onclick="setFlightLevel(3)">3</button>
-                <button class="lvl-btn" onclick="setFlightLevel(4)">4</button>
-                <button class="lvl-btn" onclick="setFlightLevel(5)">5</button>
-                <button class="lvl-btn" onclick="setFlightLevel(6)">6</button>
-                <button class="lvl-btn" onclick="setFlightLevel(7)">7</button>
-                <button class="lvl-btn" onclick="setFlightLevel(8)">8</button>
-                <button class="lvl-btn" onclick="setFlightLevel(9)">9</button>
                 <button class="lvl-btn" onclick="setFlightLevel(10)">10</button>
+                <button class="lvl-btn" onclick="setFlightLevel(50)">50</button>
+                <button class="lvl-btn" onclick="setFlightLevel(100)">100</button>
+                <button class="lvl-btn" onclick="setFlightLevel(500)">500</button>
+                <button class="lvl-btn" onclick="setFlightLevel(1000)">1000</button>
                 <button class="lvl-btn" onclick="setFlightLevel('inf')">Infini</button>
             </div>
             <div class="toolbar-group">
-                <span class="toolbar-label">1-1000 :</span>
+                <span class="toolbar-label">NIV (1-1000) :</span>
                 <input type="number" class="lvl-input" id="flight-custom-lvl" min="1" max="1000" value="1">
-                <button class="lvl-btn" onclick="jumpFlightLevel()">Aller</button>
+                <button class="lvl-btn" onclick="setFlightLevel(document.getElementById('flight-custom-lvl').value)">OK</button>
             </div>
         </div>
         <canvas id="flightCanvas" width="940" height="450"></canvas>
         <div class="controls-bar">
-            <strong>Commandes :</strong> [Haut / Bas] Assiette / Altitude | [Gauche / Droite] Poussée (KTS) | [R] Recommencer
+            <strong>Commandes :</strong> [Haut / Bas] Monter ou descendre | [Gauche / Droite] Vitesse | [R] Recommencer
         </div>
     </section>
 
-    <!-- JEU 2 : GEOMETRY DASH (10 NIV PROGRESSIFS + 1000 + SMILEYS) -->
+    <!-- JEU 2 : GEOMETRY DASH -->
     <section id="stage-dash" class="game-stage">
         <div class="game-toolbar">
             <div class="toolbar-group" id="dash-levels">
-                <span class="toolbar-label">NIV :</span>
+                <span class="lvl-badge" id="dash-badge">NIVEAU 1 / 1000</span>
                 <button class="lvl-btn active" onclick="setDashLevel(1)">1</button>
-                <button class="lvl-btn" onclick="setDashLevel(2)">2</button>
-                <button class="lvl-btn" onclick="setDashLevel(3)">3</button>
-                <button class="lvl-btn" onclick="setDashLevel(4)">4</button>
-                <button class="lvl-btn" onclick="setDashLevel(5)">5</button>
-                <button class="lvl-btn" onclick="setDashLevel(6)">6</button>
-                <button class="lvl-btn" onclick="setDashLevel(7)">7</button>
-                <button class="lvl-btn" onclick="setDashLevel(8)">8</button>
-                <button class="lvl-btn" onclick="setDashLevel(9)">9</button>
                 <button class="lvl-btn" onclick="setDashLevel(10)">10</button>
+                <button class="lvl-btn" onclick="setDashLevel(50)">50</button>
+                <button class="lvl-btn" onclick="setDashLevel(100)">100</button>
+                <button class="lvl-btn" onclick="setDashLevel(500)">500</button>
+                <button class="lvl-btn" onclick="setDashLevel(1000)">1000</button>
                 <button class="lvl-btn" onclick="setDashLevel('inf')">Infini</button>
             </div>
-
             <div class="toolbar-group">
-                <span class="toolbar-label">1-1000 :</span>
+                <span class="toolbar-label">NIV (1-1000) :</span>
                 <input type="number" class="lvl-input" id="dash-custom-lvl" min="1" max="1000" value="1">
-                <button class="lvl-btn" onclick="jumpDashLevel()">Aller</button>
+                <button class="lvl-btn" onclick="setDashLevel(document.getElementById('dash-custom-lvl').value)">OK</button>
             </div>
         </div>
 
@@ -574,31 +548,27 @@
 
         <canvas id="dashCanvas" width="940" height="390"></canvas>
         <div class="controls-bar">
-            <strong>Commandes :</strong> [Espace], [Flèche Haut] ou [Clic] pour sauter. Sol sûr, pics rouges mortels.
+            <strong>Commandes :</strong> [Espace], [Flèche Haut] ou [Clic] pour sauter. Sol sûr, seuls les pics rouges font perdre.
         </div>
     </section>
 
-    <!-- JEU 3 : VOITURE (1000 NIVEAUX + FEUX + VITESSE) -->
+    <!-- JEU 3 : VOITURE -->
     <section id="stage-car" class="game-stage">
         <div class="game-toolbar">
             <div class="toolbar-group" id="car-levels">
-                <span class="toolbar-label">NIV :</span>
+                <span class="lvl-badge" id="car-badge">NIVEAU 1 / 1000</span>
                 <button class="lvl-btn active" onclick="setCarLevel(1)">1</button>
-                <button class="lvl-btn" onclick="setCarLevel(2)">2</button>
-                <button class="lvl-btn" onclick="setCarLevel(3)">3</button>
-                <button class="lvl-btn" onclick="setCarLevel(4)">4</button>
-                <button class="lvl-btn" onclick="setCarLevel(5)">5</button>
-                <button class="lvl-btn" onclick="setCarLevel(6)">6</button>
-                <button class="lvl-btn" onclick="setCarLevel(7)">7</button>
-                <button class="lvl-btn" onclick="setCarLevel(8)">8</button>
-                <button class="lvl-btn" onclick="setCarLevel(9)">9</button>
                 <button class="lvl-btn" onclick="setCarLevel(10)">10</button>
+                <button class="lvl-btn" onclick="setCarLevel(50)">50</button>
+                <button class="lvl-btn" onclick="setCarLevel(100)">100</button>
+                <button class="lvl-btn" onclick="setCarLevel(500)">500</button>
+                <button class="lvl-btn" onclick="setCarLevel(1000)">1000</button>
                 <button class="lvl-btn" onclick="setCarLevel('inf')">Infini</button>
             </div>
             <div class="toolbar-group">
-                <span class="toolbar-label">1-1000 :</span>
+                <span class="toolbar-label">NIV (1-1000) :</span>
                 <input type="number" class="lvl-input" id="car-custom-lvl" min="1" max="1000" value="1">
-                <button class="lvl-btn" onclick="jumpCarLevel()">Aller</button>
+                <button class="lvl-btn" onclick="setCarLevel(document.getElementById('car-custom-lvl').value)">OK</button>
             </div>
         </div>
         <canvas id="carCanvas" width="560" height="500"></canvas>
@@ -607,18 +577,18 @@
         </div>
     </section>
 
-    <!-- JEU 4 : BLOCK BLAST INFINI (SANS NIVEAUX) -->
+    <!-- JEU 4 : BLOCK BLAST INFINI -->
     <section id="stage-block" class="game-stage">
         <div id="bb-top">
             <div class="score-pill">Score : <span id="bb-score">0</span></div>
             <div class="score-pill">Record : <span id="bb-best">0</span></div>
         </div>
-        <div class="bb-status" id="bb-status">Fais CLIC GAUCHE sur une pièce en bas pour la prendre.</div>
+        <div class="bb-status" id="bb-status">Clique gauche sur une pièce en bas pour la prendre.</div>
         <div id="bb-grid"></div>
         <div id="bb-pieces"></div>
         <button class="action-btn" onclick="initBlockBlast()">Nouvelle Partie</button>
         <div class="controls-bar">
-            <strong>Mode Infini (sans niveaux) :</strong> <strong>Clic gauche</strong> sur une pièce puis <strong>clic gauche</strong> sur la grille où tu veux la poser.
+            <strong>Mode Infini :</strong> <strong>Clic gauche</strong> sur une pièce puis <strong>clic gauche</strong> sur la grille où tu veux la poser.
         </div>
     </section>
 
@@ -633,9 +603,13 @@
             return Math.max(1, Math.min(1000, n));
         }
 
-        function highlightLevelButtons(containerId, lvl) {
-            const btns = document.querySelectorAll(`#${containerId} .lvl-btn`);
-            btns.forEach(btn => {
+        function syncLevelUI(containerId, badgeId, inputId, lvl) {
+            const badge = document.getElementById(badgeId);
+            badge.textContent = lvl === 'inf' ? 'MODE INFINI' : `NIVEAU ${lvl} / 1000`;
+            if (inputId && lvl !== 'inf') {
+                document.getElementById(inputId).value = lvl;
+            }
+            document.querySelectorAll(`#${containerId} .lvl-btn`).forEach(btn => {
                 const txt = btn.textContent.trim();
                 const match = (lvl === 'inf' && txt === 'Infini') || (String(lvl) === txt);
                 btn.classList.toggle('active', match);
@@ -672,7 +646,7 @@
         window.addEventListener('keyup', e => keys[e.code] = false);
 
         // ==========================================
-        // 1. AVION RÉALISTE (1000 NIVEAUX + INF)
+        // 1. AVION (1000 NIVEAUX + INF)
         // ==========================================
         const fCanvas = document.getElementById('flightCanvas');
         const fCtx = fCanvas.getContext('2d');
@@ -686,27 +660,17 @@
         ];
 
         function getFlightConfig(lvl) {
-            if (lvl === 'inf') {
-                return { label: 'Mode Infini', baseSpeed: 5.5, goal: Infinity };
-            }
+            if (lvl === 'inf') return { label: 'Mode Infini', baseSpeed: 5.8, goal: Infinity };
             const n = Number(lvl);
-            const baseSpeed = Math.min(12.5, 3.8 + (n - 1) * 0.25);
-            const goal = n <= 10 ? n * 300 : 3000 + (n - 10) * 100;
+            const baseSpeed = Math.min(13.0, 3.8 + (n - 1) * 0.015);
+            const goal = 200 + n * 50;
             return { label: `Niveau ${n}/1000`, baseSpeed, goal };
         }
 
         function setFlightLevel(lvl) {
             flightLevel = clampLevel(lvl);
-            highlightLevelButtons('flight-levels', flightLevel);
-            if (flightLevel !== 'inf') {
-                document.getElementById('flight-custom-lvl').value = flightLevel;
-            }
+            syncLevelUI('flight-levels', 'flight-badge', 'flight-custom-lvl', flightLevel);
             resetFlight();
-        }
-
-        function jumpFlightLevel() {
-            const val = document.getElementById('flight-custom-lvl').value;
-            setFlightLevel(val);
         }
 
         function spawnTarget(offsetX = 60) {
@@ -755,7 +719,6 @@
 
             flightState.y += flightState.vy;
 
-            // Limites strictes de l'écran (ne dépasse jamais en haut ni en bas)
             const topLimit = 34;
             const bottomLimit = fCanvas.height - 62;
             if (flightState.y < topLimit) {
@@ -794,13 +757,11 @@
             fCtx.fillStyle = sky;
             fCtx.fillRect(0, 0, fCanvas.width, fCanvas.height);
 
-            // Soleil
             fCtx.fillStyle = 'rgba(255, 226, 138, 0.9)';
             fCtx.beginPath();
             fCtx.arc(780, 78, 32, 0, Math.PI * 2);
             fCtx.fill();
 
-            // Nuages
             clouds.forEach(c => {
                 fCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
                 fCtx.beginPath();
@@ -810,7 +771,6 @@
                 fCtx.fill();
             });
 
-            // Relief
             fCtx.fillStyle = '#1e3a5f';
             fCtx.beginPath();
             fCtx.moveTo(0, fCanvas.height - 34);
@@ -821,37 +781,23 @@
             fCtx.closePath();
             fCtx.fill();
 
-            // Sol & piste d'atterrissage
             fCtx.fillStyle = '#14532d';
             fCtx.fillRect(0, fCanvas.height - 34, fCanvas.width, 34);
             fCtx.fillStyle = '#1e293b';
             fCtx.fillRect(0, fCanvas.height - 22, fCanvas.width, 12);
-            fCtx.fillStyle = '#f8fafc';
-            for (let rx = 20; rx < fCanvas.width; rx += 55) {
-                fCtx.fillRect(rx, fCanvas.height - 17, 26, 2);
-            }
 
-            // Cibles
             flightState.targets.forEach(t => {
                 fCtx.strokeStyle = '#ffd166';
                 fCtx.lineWidth = 4;
                 fCtx.beginPath();
                 fCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
                 fCtx.stroke();
-
-                fCtx.strokeStyle = '#00f0ff';
-                fCtx.lineWidth = 2;
-                fCtx.beginPath();
-                fCtx.arc(t.x, t.y, t.r - 8, 0, Math.PI * 2);
-                fCtx.stroke();
             });
 
-            // Avion réaliste
             fCtx.save();
             fCtx.translate(flightState.x, flightState.y);
             fCtx.rotate(flightState.vy * 0.08);
 
-            // Flamme réacteur
             fCtx.fillStyle = keys['ArrowRight'] ? '#ff9f1c' : '#00f0ff';
             fCtx.beginPath();
             fCtx.moveTo(-29, 0);
@@ -860,7 +806,6 @@
             fCtx.closePath();
             fCtx.fill();
 
-            // Fuselage
             fCtx.fillStyle = '#f8fafc';
             fCtx.beginPath();
             fCtx.moveTo(34, 0);
@@ -869,42 +814,22 @@
             fCtx.quadraticCurveTo(8, 10, 34, 0);
             fCtx.fill();
 
-            // Bande & cockpit
             fCtx.fillStyle = '#ff2a55';
             fCtx.fillRect(-16, -3, 28, 4);
             fCtx.fillStyle = '#0ea5e9';
             fCtx.beginPath();
             fCtx.ellipse(13, -3, 9, 4.5, -0.1, 0, Math.PI * 2);
             fCtx.fill();
-
-            // Dérive & aile
-            fCtx.fillStyle = '#1d4ed8';
-            fCtx.beginPath();
-            fCtx.moveTo(-21, -4);
-            fCtx.lineTo(-34, -19);
-            fCtx.lineTo(-10, -4);
-            fCtx.closePath();
-            fCtx.fill();
-
-            fCtx.fillStyle = '#cbd5e1';
-            fCtx.beginPath();
-            fCtx.moveTo(-4, 1);
-            fCtx.lineTo(-16, 12);
-            fCtx.lineTo(7, 1);
-            fCtx.closePath();
-            fCtx.fill();
-
             fCtx.restore();
 
-            // Instruments de vol (KTS / FT)
             const kts = Math.round(flightState.speed * 24);
             const ft = Math.round((fCanvas.height - 62 - flightState.y) * 18);
             const scoreTxt = cfg.goal === Infinity ? `${flightState.score}` : `${flightState.score}/${cfg.goal}`;
 
             fCtx.fillStyle = 'rgba(7, 11, 20, 0.78)';
-            fCtx.fillRect(14, 14, 340, 56);
+            fCtx.fillRect(14, 14, 360, 56);
             fCtx.strokeStyle = '#00f0ff';
-            fCtx.strokeRect(14, 14, 340, 56);
+            fCtx.strokeRect(14, 14, 360, 56);
 
             fCtx.fillStyle = '#ffffff';
             fCtx.font = 'bold 14px monospace';
@@ -918,7 +843,7 @@
                 fCtx.fillStyle = '#2ed573';
                 fCtx.font = 'bold 30px sans-serif';
                 fCtx.textAlign = 'center';
-                fCtx.fillText(`${cfg.label} VALIDÉ !`, fCanvas.width / 2, fCanvas.height / 2 - 8);
+                fCtx.fillText(`${cfg.label} RÉUSSI !`, fCanvas.width / 2, fCanvas.height / 2 - 8);
                 fCtx.fillStyle = '#fff';
                 fCtx.font = 'bold 16px sans-serif';
                 fCtx.fillText('Appuie sur [R] ou passe au niveau suivant', fCanvas.width / 2, fCanvas.height / 2 + 24);
@@ -927,7 +852,7 @@
         }
 
         // ==========================================
-        // 2. GEOMETRY DASH (10 NIV PROGRESSIFS + 1000 + SMILEYS)
+        // 2. GEOMETRY DASH (1000 NIVEAUX + SMILEYS)
         // ==========================================
         const dCanvas = document.getElementById('dashCanvas');
         const dCtx = dCanvas.getContext('2d');
@@ -951,41 +876,29 @@
         }
 
         function getDashConfig(lvl) {
-            if (lvl === 'inf') {
-                return { label: 'Mode Infini', speed: 7.2, length: Infinity, gap: 255, doubleProb: 0.35 };
-            }
+            if (lvl === 'inf') return { label: 'Mode Infini', speed: 7.4, length: Infinity, gap: 250, doubleProb: 0.35 };
             const n = Number(lvl);
-            // Différence nette entre les niveaux 1 à 10, puis montée continue jusqu'à 1000
-            const speed = Math.min(13.5, 5.2 + (n - 1) * 0.58 + (n > 10 ? (n - 10) * 0.006 : 0));
-            const gap = Math.max(155, 340 - (n - 1) * 16 - (n > 10 ? Math.min(40, (n - 10) * 0.2) : 0));
-            const doubleProb = Math.min(0.75, 0.08 + (n - 1) * 0.065);
-            const length = n <= 10 ? 1800 + (n - 1) * 320 : 5000 + (n - 10) * 40;
+            const speed = Math.min(13.5, 5.2 + (n - 1) * 0.025);
+            const gap = Math.max(155, 340 - Math.min(185, (n - 1) * 1.4));
+            const doubleProb = Math.min(0.75, 0.1 + (n - 1) * 0.01);
+            const length = 1800 + (n - 1) * 40;
             return { label: `Niveau ${n}/1000`, speed, length, gap, doubleProb };
         }
 
         function setDashLevel(lvl) {
             dashLevel = clampLevel(lvl);
-            highlightLevelButtons('dash-levels', dashLevel);
-            if (dashLevel !== 'inf') {
-                document.getElementById('dash-custom-lvl').value = dashLevel;
-            }
+            syncLevelUI('dash-levels', 'dash-badge', 'dash-custom-lvl', dashLevel);
             resetDash();
-        }
-
-        function jumpDashLevel() {
-            const val = document.getElementById('dash-custom-lvl').value;
-            setDashLevel(val);
         }
 
         function buildSpikesForDash(lvl) {
             const cfg = getDashConfig(lvl);
             const spikes = [];
             let cursorX = 520;
-            const count = cfg.length === Infinity ? 10 : Math.max(6, Math.floor(cfg.length / cfg.gap));
+            const count = cfg.length === Infinity ? 10 : Math.max(6, Math.min(28, Math.floor(cfg.length / cfg.gap)));
 
             for (let i = 0; i < count; i++) {
                 spikes.push({ x: cursorX, y: GROUND_Y, w: 30, h: 35, passed: false });
-                // Double pic rapproché selon la difficulté du niveau
                 if (Math.random() < cfg.doubleProb) {
                     spikes.push({ x: cursorX + 34, y: GROUND_Y, w: 30, h: 35, passed: false });
                     cursorX += cfg.gap + 45;
@@ -1030,7 +943,6 @@
         }
 
         function drawSmileyFace(ctx, size, faceType) {
-            const half = size / 2;
             ctx.fillStyle = '#07090f';
             ctx.strokeStyle = '#07090f';
             ctx.lineWidth = 2.4;
@@ -1086,7 +998,7 @@
                 ctx.lineTo(6, 7);
                 ctx.stroke();
             }
-            void half;
+            void size;
         }
 
         function updateDash() {
@@ -1151,8 +1063,7 @@
 
                 if (cfg.length === Infinity && s.x + s.w < -30) {
                     const maxX = Math.max(...dash.spikes.map(sp => sp.x), dCanvas.width);
-                    const nextX = maxX + cfg.gap + (Math.random() * 50 - 25);
-                    s.x = nextX;
+                    s.x = maxX + cfg.gap + (Math.random() * 50 - 25);
                     s.passed = false;
                 }
             }
@@ -1173,7 +1084,6 @@
                 dCtx.fillRect(240, 18, 460 * pct, 12);
             }
 
-            // Sol sûr
             dCtx.fillStyle = '#131c31';
             dCtx.fillRect(0, GROUND_Y, dCanvas.width, dCanvas.height - GROUND_Y);
             dCtx.strokeStyle = dashColor;
@@ -1183,7 +1093,6 @@
             dCtx.lineTo(dCanvas.width, GROUND_Y);
             dCtx.stroke();
 
-            // Pics rouges
             dash.spikes.forEach(s => {
                 if (s.x > -40 && s.x < dCanvas.width + 40) {
                     dCtx.fillStyle = '#ff2a55';
@@ -1196,7 +1105,6 @@
                 }
             });
 
-            // Joueur avec smiley
             dCtx.save();
             dCtx.translate(dash.x + dash.size / 2, dash.y + dash.size / 2);
             dCtx.rotate(dash.angle);
@@ -1224,7 +1132,7 @@
         }
 
         // ==========================================
-        // 3. VOITURE (1000 NIVEAUX + FEUX + VITESSE)
+        // 3. VOITURE (1000 NIVEAUX + FEUX)
         // ==========================================
         const cCanvas = document.getElementById('carCanvas');
         const cCtx = cCanvas.getContext('2d');
@@ -1234,28 +1142,18 @@
         let carState = {};
 
         function getCarConfig(lvl) {
-            if (lvl === 'inf') {
-                return { label: 'Mode Infini', baseSpeed: 7.8, goal: Infinity, spawnRate: 0.038 };
-            }
+            if (lvl === 'inf') return { label: 'Mode Infini', baseSpeed: 7.8, goal: Infinity, spawnRate: 0.038 };
             const n = Number(lvl);
-            const baseSpeed = Math.min(14.5, 5.2 + (n - 1) * 0.65 + (n > 10 ? (n - 10) * 0.005 : 0));
-            const goal = n <= 10 ? n * 250 : 2500 + (n - 10) * 100;
-            const spawnRate = Math.min(0.085, 0.022 + (n - 1) * 0.0045);
+            const baseSpeed = Math.min(14.5, 5.2 + (n - 1) * 0.02);
+            const goal = 150 + n * 50;
+            const spawnRate = Math.min(0.085, 0.022 + (n - 1) * 0.0002);
             return { label: `Niveau ${n}/1000`, baseSpeed, goal, spawnRate };
         }
 
         function setCarLevel(lvl) {
             carLevel = clampLevel(lvl);
-            highlightLevelButtons('car-levels', carLevel);
-            if (carLevel !== 'inf') {
-                document.getElementById('car-custom-lvl').value = carLevel;
-            }
+            syncLevelUI('car-levels', 'car-badge', 'car-custom-lvl', carLevel);
             resetCar();
-        }
-
-        function jumpCarLevel() {
-            const val = document.getElementById('car-custom-lvl').value;
-            setCarLevel(val);
         }
 
         function resetCar() {
@@ -1332,7 +1230,6 @@
             for (let i = carState.traffic.length - 1; i >= 0; i--) {
                 const t = carState.traffic[i];
                 t.y += t.relSpeed;
-
                 if (Math.abs(carState.x - t.x) < 36 && Math.abs(carState.y - t.y) < 64) {
                     carState.gameOver = true;
                     return;
@@ -1398,7 +1295,6 @@
                 cCtx.fillRect(t.x + t.w - 13, t.y + t.h - 6, 9, 4);
             });
 
-            // Faisceaux des phares avant
             const beamLen = carState.accelerating ? 115 : 85;
             const gradL = cCtx.createLinearGradient(carState.x + 8, carState.y, carState.x - 10, carState.y - beamLen);
             gradL.addColorStop(0, 'rgba(255, 250, 205, 0.45)');
@@ -1422,18 +1318,15 @@
             cCtx.closePath();
             cCtx.fill();
 
-            // Voiture du joueur
             cCtx.fillStyle = '#00f0ff';
             cCtx.fillRect(carState.x, carState.y, carState.w, carState.h);
             cCtx.fillStyle = '#0f172a';
             cCtx.fillRect(carState.x + 6, carState.y + 14, carState.w - 12, 14);
 
-            // Phares avant
             cCtx.fillStyle = '#fef08a';
             cCtx.fillRect(carState.x + 4, carState.y + 1, 9, 5);
             cCtx.fillRect(carState.x + carState.w - 13, carState.y + 1, 9, 5);
 
-            // Feux stop arrière
             cCtx.fillStyle = carState.braking ? '#ff1e38' : '#991b1b';
             cCtx.fillRect(carState.x + 4, carState.y + carState.h - 6, 10, 5);
             cCtx.fillRect(carState.x + carState.w - 14, carState.y + carState.h - 6, 10, 5);
@@ -1459,14 +1352,15 @@
         }
 
         // ==========================================
-        // 4. BLOCK BLAST INFINI (SANS NIVEAUX)
+        // 4. BLOCK BLAST INFINI V4 (SANS NIVEAUX)
         // ==========================================
         const BB_SIZE = 8;
         let bbBoard = [];
         let bbScore = 0;
-        let bbBest = Number(localStorage.getItem('ytbn14_bb_best') || 0);
+        let bbBest = Number(localStorage.getItem('ytbn14_bb_best_v4') || 0);
         let bbPieces = [];
         let bbHeldIdx = null;
+        let bbHover = null;
 
         const BB_SHAPES = [
             { m: [[1]], c: '#00f0ff' },
@@ -1487,17 +1381,18 @@
             bbBoard = Array.from({ length: BB_SIZE }, () => Array(BB_SIZE).fill(null));
             bbScore = 0;
             bbHeldIdx = null;
+            bbHover = null;
             updateBBScore(0);
             spawnBBPieces();
             renderBBGrid();
-            setBBStatus('Fais CLIC GAUCHE sur une pièce en bas pour la prendre.');
+            setBBStatus('Clique gauche sur une pièce en bas pour la prendre.');
         }
 
         function updateBBScore(add) {
             bbScore += add;
             if (bbScore > bbBest) {
                 bbBest = bbScore;
-                localStorage.setItem('ytbn14_bb_best', bbBest);
+                localStorage.setItem('ytbn14_bb_best_v4', bbBest);
             }
             document.getElementById('bb-score').textContent = bbScore;
             document.getElementById('bb-best').textContent = bbBest;
@@ -1509,20 +1404,85 @@
                 return { m: pick.m.map(r => [...r]), c: pick.c };
             });
             bbHeldIdx = null;
+            bbHover = null;
             renderBBPieces();
+            checkBBGameOver();
+        }
+
+        function canPlaceBB(m, sr, sc) {
+            if (sr < 0 || sc < 0) return false;
+            if (sr + m.length > BB_SIZE || sc + m[0].length > BB_SIZE) return false;
+            for (let r = 0; r < m.length; r++) {
+                for (let c = 0; c < m[0].length; c++) {
+                    if (m[r][c] && bbBoard[sr + r][sc + c] !== null) return false;
+                }
+            }
+            return true;
+        }
+
+        function hasAnyMoveBB() {
+            for (const p of bbPieces) {
+                if (!p) continue;
+                for (let r = 0; r < BB_SIZE; r++) {
+                    for (let c = 0; c < BB_SIZE; c++) {
+                        if (canPlaceBB(p.m, r, c)) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function checkBBGameOver() {
+            const remaining = bbPieces.filter(p => p !== null);
+            if (remaining.length > 0 && !hasAnyMoveBB()) {
+                setBBStatus('Plus aucun coup possible ! Clique sur "Nouvelle Partie".');
+            }
         }
 
         function renderBBGrid() {
             const grid = document.getElementById('bb-grid');
             grid.innerHTML = '';
+
+            const previewCells = new Set();
+            let previewColor = null;
+
+            if (bbHeldIdx !== null && bbPieces[bbHeldIdx] && bbHover) {
+                const p = bbPieces[bbHeldIdx];
+                if (canPlaceBB(p.m, bbHover.r, bbHover.c)) {
+                    previewColor = p.c;
+                    for (let r = 0; r < p.m.length; r++) {
+                        for (let c = 0; c < p.m[0].length; c++) {
+                            if (p.m[r][c]) {
+                                previewCells.add(`${bbHover.r + r},${bbHover.c + c}`);
+                            }
+                        }
+                    }
+                }
+            }
+
             for (let r = 0; r < BB_SIZE; r++) {
                 for (let c = 0; c < BB_SIZE; c++) {
                     const cell = document.createElement('div');
                     cell.className = 'bb-cell';
+                    const key = `${r},${c}`;
+
                     if (bbBoard[r][c]) {
                         cell.classList.add('filled');
                         cell.style.backgroundColor = bbBoard[r][c];
+                    } else if (previewCells.has(key) && previewColor) {
+                        cell.classList.add('preview-ok');
+                        cell.style.backgroundColor = previewColor;
+                        cell.style.opacity = '0.55';
                     }
+
+                    cell.onmouseenter = () => {
+                        bbHover = { r, c };
+                        renderBBGrid();
+                    };
+                    cell.onmouseleave = () => {
+                        bbHover = null;
+                        renderBBGrid();
+                    };
                     cell.onclick = () => placeBBPiece(r, c);
                     grid.appendChild(cell);
                 }
@@ -1541,6 +1501,7 @@
                 wrap.onclick = () => {
                     bbHeldIdx = (bbHeldIdx === idx) ? null : idx;
                     renderBBPieces();
+                    renderBBGrid();
                     if (bbHeldIdx !== null) {
                         setBBStatus('Pièce prise ! Clique gauche sur la grille pour la poser.');
                     } else {
@@ -1560,20 +1521,6 @@
             });
         }
 
-        function canPlaceBB(m, sr, sc) {
-            if (sr < 0 || sc < 0) return false;
-            if (sr + m.length > BB_SIZE || sc + m[0].length > BB_SIZE) return false;
-
-            for (let r = 0; r < m.length; r++) {
-                for (let c = 0; c < m[0].length; c++) {
-                    if (m[r][c] && bbBoard[sr + r][sc + c] !== null) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        }
-
         function placeBBPiece(sr, sc) {
             if (bbHeldIdx === null || !bbPieces[bbHeldIdx]) {
                 setBBStatus('Clique gauche d\'abord sur une pièce en bas !');
@@ -1581,7 +1528,7 @@
             }
             const piece = bbPieces[bbHeldIdx];
             if (!canPlaceBB(piece.m, sr, sc)) {
-                setBBStatus('Impossible ici : ça dépasse de la grille ou une case est prise.');
+                setBBStatus('Impossible ici : ça dépasse de la grille ou une case est déjà prise.');
                 return;
             }
 
@@ -1598,6 +1545,7 @@
             updateBBScore(placed * 10);
             bbPieces[bbHeldIdx] = null;
             bbHeldIdx = null;
+            bbHover = null;
 
             clearBBLines();
 
@@ -1607,6 +1555,7 @@
             } else {
                 renderBBPieces();
                 setBBStatus('Bien posé ! Clique gauche sur une autre pièce.');
+                checkBBGameOver();
             }
             renderBBGrid();
         }
